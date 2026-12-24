@@ -1,0 +1,24 @@
+diff --git a/src/modules/simulation/gz_bridge/GZBridge.cpp b/src/modules/simulation/gz_bridge/GZBridge.cpp
+index 3ef65e1..b7e166a 100644
+--- a/src/modules/simulation/gz_bridge/GZBridge.cpp
++++ b/src/modules/simulation/gz_bridge/GZBridge.cpp
+@@ -396,12 +396,13 @@ void GZBridge::magnetometerCallback(const gz::msgs::Magnetometer &msg)
+ 	report.device_id = id.devid;
+ 	report.temperature = this->_temperature;
+ 
+-	// FIMEX: once we're on jetty or later
+-	// The magnetometer plugin publishes in units of gauss and in a weird left handed coordinate system
+-	// https://github.com/gazebosim/gz-sim/pull/2460
+-	report.x = -msg.field_tesla().y();
+-	report.y = -msg.field_tesla().x();
+-	report.z = msg.field_tesla().z();
++	// Requires <use_earth_frame_ned>false</use_earth_frame_ned> on the world's Magnetometer plugin
++	// (gz-sim >= 8.15, https://github.com/gazebosim/gz-sim/pull/2460): the field then arrives correctly
++	// in the body FLU frame. The old swap (-y, -x, z) is a reflection: it is only right when level and
++	// gives ~20 deg of heading error at 6-10 deg of tilt.
++	report.x = msg.field_tesla().x();
++	report.y = -msg.field_tesla().y();
++	report.z = -msg.field_tesla().z();
+ 
+ 	_sensor_mag_pub.publish(report);
+ }
