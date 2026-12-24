@@ -1,0 +1,46 @@
+# Um serviço para cada tipo de placa de vídeo. Cada pessoa escolhe o seu no .env (veja o README).
+name: eletroquad27
+
+services:
+  intel-amd:
+    build:
+      context: .
+      args:
+        TORCH: cpu
+        USER_UID: ${USER_UID:-1000}
+        USER_GID: ${USER_GID:-1000}
+    privileged: true      # acesso à placa de vídeo e à Pixhawk no USB
+    network_mode: host
+    ipc: host             # o ROS troca mensagens pela memória; o limite padrão do Docker é pequeno
+    init: true
+    tty: true
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+    volumes:
+      - ./colcon_ws:/home/user/colcon_ws
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - vscode:/home/user/.vscode-server      # para o VS Code não se reinstalar
+    # Libera a placa de vídeo e a Pixhawk para o usuário do container e fica ligado
+    command: bash -c "sudo chmod -f a+rw /dev/dri/* /dev/ttyACM*; bash"
+
+  nvidia:
+    extends:
+      service: intel-amd
+    build:
+      args:
+        TORCH: cu132
+    deploy:               # libera a NVIDIA para o container
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: all
+      # Notebook com duas placas: usa a NVIDIA
+      __NV_PRIME_RENDER_OFFLOAD: 1
+      __GLX_VENDOR_LIBRARY_NAME: nvidia
+
+volumes:
+  vscode:

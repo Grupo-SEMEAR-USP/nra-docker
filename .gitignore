@@ -1,0 +1,5 @@
+# Só no seu PC: placa escolhida e ajustes pessoais
+.env
+docker-compose.override.yml
+Dockerfile.*
+colcon_ws/
