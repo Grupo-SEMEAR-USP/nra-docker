@@ -21,6 +21,7 @@ Cada competição tem a sua imagem, que começa com `FROM joaovareis/nra-base:<n
 3. Troque o número no `FROM` da receita da competição pelo escolhido no passo anterior.
 4. Publique: `docker push joaovareis/nra-base:x.x.x`
 
-:::warning[Numeração]
-A numeração não pode ser um número aleatório. Ela deve ser definida com base na versão anterior publicada no *Dockerhub*. **Nunca publique por cima de um número que já existe:** alguém pode estar usando.
-:::
+> [!WARNING]
+> **Numeração**
+>
+> A numeração não pode ser um número aleatório. Ela deve ser definida com base na versão anterior publicada no Dockerhub. Nunca publique por cima de um número que já existe: alguém pode estar usando.
