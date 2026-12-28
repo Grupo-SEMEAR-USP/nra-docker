@@ -56,7 +56,10 @@ param set-default EKF2_BCOEF_Y 0.0
 param set-default EKF2_MCOEF 0.12
 
 param set-default EKF2_OF_CTRL 0
-param set-default EKF2_RNG_CTRL 1
+# Altura medida pelo rangefinder (o piso da arena é plano). Com o GPS como referência, que é o padrão da PX4, a altura
+# real fugia mais de 3 m da pedida
+param set-default EKF2_HGT_REF 2
+param set-default EKF2_RNG_CTRL 2
 param set-default EKF2_RNG_POS_X 0
 param set-default EKF2_RNG_POS_Y 0
 param set-default EKF2_RNG_POS_Z 0.03
